@@ -1,0 +1,8 @@
+{
+  "name": "Slidecraft Media",
+  "description": "A modern, highly responsive, and premium agency website for Slidecraft Media. It features portfolio galleries, an interactive cost estimator, a dynamic client portal with file uploading, and an AI-powered presentation outline brainstormer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

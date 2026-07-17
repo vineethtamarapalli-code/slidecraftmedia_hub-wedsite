@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium High-Contrast Black, White & Orange Branding overrides */
+  --color-slate-950: #FFFFFF; /* Main crisp white background */
+  --color-slate-900: #FAF9F6; /* Beautiful warm alabaster light gray background */
+  --color-slate-850: #F3F3F1; /* Pleasant light warm stone badge background */
+  --color-slate-800: #E4E4E1; /* Light gray border for white sections */
+  --color-slate-700: #CCCCCC; /* High contrast gray border */
+  --color-slate-600: #666669; /* Muted gray text / icons on white */
+  --color-slate-500: #4B5563; /* Neutral gray paragraph text on white */
+  --color-slate-450: #374151; /* Dark gray helper text on white */
+  --color-slate-400: #1F2937; /* Highly readable dark gray body text */
+  --color-slate-350: #111827; /* Emphasized subheadings on white */
+  --color-slate-300: #0F172A; /* High emphasis bold headings on white */
+  --color-slate-200: #030712; /* Bold text, near black */
+  --color-slate-100: #000000; /* Display headings: crisp solid black */
+
+  /* Remap cyan to Elite Orange (#FF7A00) so everything that was green/cyan becomes orange! */
+  --color-cyan-950: #FFF7ED; /* Ultra-soft light orange tint background */
+  --color-cyan-900: #FFEDD5; /* Rich warm orange-white bg highlight */
+  --color-cyan-850: #FED7AA; /* Muted orange border */
+  --color-cyan-800: #FDBA74; /* Strong copper-orange border */
+  --color-cyan-500: #FF7A00; /* Signature logo orange */
+  --color-cyan-400: #E66E00; /* Warm dark orange hover state */
+  --color-cyan-300: #FFA240; /* Radiant orange light accent */
+  --color-cyan-200: #FFC68C; /* Pastel orange hover highlight */
+
+  /* Remap violet to beautiful warm sunset gold and warm amber hues */
+  --color-violet-950: #FEF3C7;
+  --color-violet-900: #FDE68A;
+  --color-violet-800: #FCD34D;
+  --color-violet-650: #D97706;
+  --color-violet-500: #FFAA00; /* Warm Sunset Amber */
+  --color-violet-400: #FFC44D; /* Light pastel gold */
+  --color-violet-300: #FFE199;
+}
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-slate-950);
+  color: var(--color-slate-300);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Custom animation classes */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.05); opacity: 0.3; }
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 38s linear infinite;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* Premium text glow and interactive brand effects */
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.4), 0 0 25px rgba(6, 182, 212, 0.2);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.4), 0 0 25px rgba(168, 85, 247, 0.2);
+}
+
+.bg-shine-gradient {
+  background: linear-gradient(110deg, #1e293b 8%, #334155 18%, #1e293b 33%);
+  background-size: 200% 100%;
+  animation: bg-shine 2.5s linear infinite;
+}
+
+@keyframes bg-shine {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+
+/* High-contrast scope overrides: Elements inside black frames/layouts automatically fallback to light text */
+.bg-black,
+.bg-black\/95,
+.bg-black\/90,
+#specs-modal, 
+#estimator-speed-selector, 
+#estimator-ledger-card,
+#contact-form,
+#client-portal-card {
+  --color-slate-950: #0B0B0C !important; /* Rich deep black background */
+  --color-slate-900: #161618 !important; /* Slate black cards */
+  --color-slate-850: #242427 !important; /* Mid-tone dark badge */
+  --color-slate-100: #FFFFFF !important;
+  --color-slate-200: #F9FAFB !important;
+  --color-slate-300: #F3F4F6 !important;
+  --color-slate-350: #E5E7EB !important;
+  --color-slate-400: #D1D5DB !important;
+  --color-slate-450: #9CA3AF !important;
+  --color-slate-500: #9CA3AF !important;
+  --color-slate-600: #9CA3AF !important;
+  
+  /* Borders and dark background frames */
+  --color-slate-800: #262629 !important;
+  --color-slate-150: #1B1B1E !important;
+}
